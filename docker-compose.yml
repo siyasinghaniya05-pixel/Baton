@@ -5,9 +5,9 @@ services:
     image: postgres:16-alpine
     container_name: baton-postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
-      POSTGRES_DB: baton
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-baton}
     ports:
       - "5432:5432"
     volumes:
@@ -24,9 +24,9 @@ services:
       dockerfile: Dockerfile
     container_name: baton-backend
     environment:
-      DATABASE_URL: postgresql://postgres:postgrespassword@db:5432/baton
-      JWT_SECRET: baton_production_super_secret_key_change_in_prod_99887766
-      LLM_PROVIDER: gemini
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres_dev_password}@db:5432/${POSTGRES_DB:-baton}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     ports:
       - "8000:8000"
